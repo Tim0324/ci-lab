@@ -51,6 +51,24 @@ TEST_CASE("As-is: list is sorted after the call", "[as-is]") {
     CHECK(hourly == std::vector<double>{NO_VALUE, 5.0, 6.5, 7.0});
 }
 
+// To-be tests: the requirements are changed to ignore hours without a value
+
+TEST_CASE("To-be: hour without a value leads to Clear", "[to-be]") {
+    std::vector<double> hourly{6.5, NO_VALUE, 5.0, 7.0};
+    CHECK(forecastFor(hourly) == IceForecast::Clear);
+}
+
+TEST_CASE("To-be: without any values the level is NoData", "[to-be]") {
+    std::vector<double> hourly{NO_VALUE, NO_VALUE, NO_VALUE, NO_VALUE};
+    CHECK(forecastFor(hourly) == IceForecast::NoData);
+}
+
+TEST_CASE("To-be: list is unchanged after the call", "[to-be]") {
+    std::vector<double> hourly{6.5, NO_VALUE, 5.0, 7.0};
+    forecastFor(hourly);
+    CHECK(hourly == std::vector<double>{6.5, NO_VALUE, 5.0, 7.0});
+}
+
 // Tests for the helper function coldestValue()
 
 TEST_CASE("coldestValue: hours without a value are skipped") {
